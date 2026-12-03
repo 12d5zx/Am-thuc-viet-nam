@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vị Quê — Tinh Hoa Ẩm Thực Việt Nam</title>
+    
+    <!-- Google Fonts hỗ trợ tiếng Việt sang trọng -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-primary: #FAF7F2;      /* Màu giấy dó / kem ấm */
+            --bg-secondary: #F2ECE1;    /* Màu cát nhạt */
+            --text-dark: #2C2520;       /* Màu nâu gỗ trầm */
+            --text-muted: #6E6259;      /* Màu nâu xám dịu */
+            --accent-terracotta: #B87D4B; /* Màu đất nung / vàng đồng */
+            --accent-leaf: #5A6E58;     /* Màu lá chuối dịu */
+            --border-color: #E2D9C8;
+            
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-dark);
+            font-family: var(--font-sans);
+            line-height: 1.7;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, .serif {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 247, 242, 0.92);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(226, 217, 200, 0.5);
+            transition: padding 0.3s ease;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-dark);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--accent-terracotta);
+            font-style: italic;
+            text-transform: lowercase;
+            font-weight: 400;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 400;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--accent-terracotta);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-terracotta);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            padding: 8rem 8% 4rem;
+            gap: 4rem;
+        }
+
+        .hero-subtitle {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-terracotta);
+            margin-bottom: 1rem;
+            display: block;
+            font-weight: 500;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 5vw, 4.8rem);
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--accent-leaf);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 1rem 2.4rem;
+            border: 1px solid var(--text-dark);
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--text-dark);
+            color: var(--bg-primary);
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 200px 200px 12px 12px; /* Vòm mềm mại */
+            box-shadow: 0 25px 50px -12px rgba(44, 37, 32, 0.15);
+        }
+
+        .hero-caption {
+            position: absolute;
+            bottom: -20px;
+            left: -30px;
+            background: var(--bg-primary);
+            padding: 1.2rem 1.8rem;
+            border: 1px solid var(--border-color);
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--text-dark);
+        }
+
+        /* Philosophy Section */
+        .philosophy {
+            background-color: var(--bg-secondary);
+            padding: 7rem 15%;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .philosophy .quote-icon {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            color: var(--accent-terracotta);
+            line-height: 0.5;
+            margin-bottom: 1rem;
+        }
+
+        .philosophy h2 {
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        .philosophy p {
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* Dishes Showcase */
+        .dishes-section {
+            padding: 7rem 8%;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2.4rem, 4vw, 3.5rem);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: none;
+            border: none;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            padding: 0.5rem 1.2rem;
+            cursor: pointer;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            color: var(--text-dark);
+            border-bottom: 1px solid var(--accent-terracotta);
+            font-weight: 500;
+        }
+
+        .dishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 3rem;
+        }
+
+        .dish-card {
+            background: transparent;
+            transition: transform 0.4s ease;
+            cursor: pointer;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .dish-img-container {
+            overflow: hidden;
+            border-radius: 8px;
+            height: 380px;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .dish-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .dish-card:hover .dish-img-container img {
+            transform: scale(1.05);
+        }
+
+        .region-tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(250, 247, 242, 0.9);
+            padding: 0.3rem 0.9rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-dark);
+            border-radius: 2px;
+        }
+
+        .dish-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dish-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .read-more {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent-terracotta);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Ingredients Banner */
+        .spices-section {
+            padding: 6rem 8%;
+            background: var(--bg-secondary);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .spices-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .spice-item h4 {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: var(--accent-terracotta);
+            margin-bottom: 0.3rem;
+        }
+
+        .spice-item p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Modal Popup */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(44, 37, 32, 0.75);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-primary);
+            max-width: 750px;
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 350px;
+        }
+
+        .modal-body {
+            padding: 2.5rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.2rem;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 8% 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-logo {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .footer-note {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            max-width: 450px;
+            margin: 0 auto 2rem;
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero, .spices-section, .modal-content {
+                grid-template-columns: 1fr;
+            }
+            .hero {
+                padding-top: 7rem;
+                text-align: center;
+            }
+            .hero p {
+                margin: 0 auto 2rem;
+            }
+            .hero-caption {
+                left: 50%;
+                transform: translateX(-50%);
+                width: 85%;
+            }
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">Vị <span>Quê</span></a>
+        <nav>
+            <ul>
+                <li><a href="#triet-ly">Triết Lý</a></li>
+                <li><a href="#tinh-hoa">Tinh Hoa Ba Miền</a></li>
+                <li><a href="#gia-vi">Hồn Gia Vị</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-subtitle">Di Sản & Ký Ức</span>
+            <h1>Hương vị từ <em>bếp nhà</em>, tinh tế tựa một bài thơ.</h1>
+            <p>Ẩm thực Việt Nam không cầu kỳ phô trương, mà chinh phục lòng người bằng sự hài hòa âm dương, nét thanh tao của thảo mộc và hơi ấm của những bữa cơm sum vầy.</p>
+            <a href="#tinh-hoa" class="btn-primary">Khám phá thực đơn</a>
+        </div>
+        <div class="hero-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=900&q=80" alt="Phở truyền thống Việt Nam" class="hero-image">
+            <div class="hero-caption">
+                “Nước dùng trong vắt, gói trọn tinh túy thời gian.”
+            </div>
+        </div>
+    </section>
+
+    <!-- Triết lý ẩm thực -->
+    <section id="triet-ly" class="philosophy">
+        <div class="quote-icon">“</div>
+        <h2>Sự giao thoa mộc mạc giữa đất trời và bàn tay người nấu</h2>
+        <p>Từ bát nước mắm cốt đậm đà nơi dải đất miền Trung, đĩa rau thơm xanh mướt vùng đồng bằng Bắc Bộ đến vị ngọt thanh của nước dừa phương Nam — mỗi món ăn Việt đều là một câu chuyện kể về sự chắt chiu và lòng hiếu khách.</p>
+    </section>
+
+    <!-- Danh sách món ăn -->
+    <section id="tinh-hoa" class="dishes-section">
+        <div class="section-header">
+            <div>
+                <span class="hero-subtitle">Bản Đồ Hương Vị</span>
+                <h2>Tinh Hoa Ba Miền</h2>
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Tất cả</button>
+                <button class="filter-btn" data-filter="bac">Miền Bắc</button>
+                <button class="filter-btn" data-filter="trung">Miền Trung</button>
+                <button class="filter-btn" data-filter="nam">Miền Nam</button>
+            </div>
+        </div>
+
+        <div class="dishes-grid" id="dishesGrid">
+            <!-- Món 1 -->
+            <article class="dish-card" data-region="bac" onclick="openModal('pho')">
+                <div class="dish-img-container">
+                    <span class="region-tag">Miền Bắc</span>
+                    <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80" alt="Phở Bò Hà Nội">
+                </div>
+                <h3>Phở Bò Hà Nội</h3>
+                <p>Nước dùng ninh từ xương ống cùng thảo quả, quế chi và hồi hương, chan lên bánh phở mềm mượt.</p>
+                <span class="read-more">Xem câu chuyện &rarr;</span>
+            </article>
+
+            <!-- Món 2 -->
+            <article class="dish-card" data-region="nam" onclick="openModal('goicuon')">
+                <div class="dish-img-container">
+                    <span class="region-tag">Miền Nam</span>
+                    <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80" alt="Gỏi Cuốn Tôm Thịt">
+                </div>
+                <h3>Gỏi Cuốn Tôm Thịt</h3>
+                <p>Lớp bánh tráng mỏng ôm trọn tôm tươi, thịt ba chỉ, bún trắng và rau thơm xanh mát, chấm tương bần đậm đà.</p>
+                <span class="read-more">Xem câu chuyện &rarr;</span>
+            </article>
+
+            <!-- Món 3 -->
+            <article class="dish-card" data-region="trung" onclick="openModal('bunbo')">
+                <div class="dish-img-container">
+                    <span class="region-tag">Miền Trung</span>
+                    <img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=800&q=80" alt="Bún Bò Huế">
+                </div>
+                <h3>Bún Bò Cố Đô</h3>
+                <p>Hương sả nồng nàn quyện cùng mắm ruốc Huế đặc trưng, tạo nên vị cay nồng, đậm sâu khó quên.</p>
+                <span class="read-more">Xem câu chuyện &rarr;</span>
+            </article>
+
+            <!-- Món 4 -->
+            <article class="dish-card" data-region="bac" onclick="openModal('banhmi')">
+                <div class="dish-img-container">
+                    <span class="region-tag">Toàn Quốc</span>
+                    <img src="https://images.unsplash.com/photo-1600454021970-351eff4a6554?auto=format&fit=crop&w=800&q=80" alt="Bánh Mì Việt Nam">
+                </div>
+                <h3>Bánh Mì Giòn Rụm</h3>
+                <p>Lớp vỏ vàng ruộm giòn tan ôm trọn pate béo ngậy, đồ chua thanh mát, ngò rí và chút ớt cay dịu.</p>
+                <span class="read-more">Xem câu chuyện &rarr;</span>
+            </article>
+
+            <!-- Món 5 -->
+            <article class="dish-card" data-region="trung" onclick="openModal('caolau')">
+                <div class="dish-img-container">
+                    <span class="region-tag">Miền Trung</span>
+                    <img src="https://images.unsplash.com/photo-1511910849309-0dffb8785146?auto=format&fit=crop&w=800&q=80" alt="Cao Lầu Hội An">
+                </div>
+                <h3>Cao Lầu Phố Hội</h3>
+                <p>Sợi mì vàng ươm làm từ gạo ngâm nước tro củi tràm, ăn kèm thịt xá xíu và rau sống Trà Quế.</p>
+                <span class="read-more">Xem câu chuyện &rarr;</span>
+            </article>
+
+            <!-- Món 6 -->
+            <article class="dish-card" data-region="nam" onclick="openModal('caphe')">
+                <div class="dish-img-container">
+                    <span class="region-tag">Miền Nam</span>
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="Cà Phê Phin Sữa Đá">
+                </div>
+                <h3>Cà Phê Phin Sữa Đá</h3>
+                <p>Từng giọt cà phê Robusta rang mộc rơi chậm rãi hòa quyện cùng sữa đặc ngọt ngào giữa buổi sáng yên bình.</p>
+                <span class="read-more">Xem câu chuyện &rarr;</span>
+            </article>
+        </div>
+    </section>
+
+    <!-- Gia vị bản địa -->
+    <section id="gia-vi" class="spices-section">
+        <div>
+            <span class="hero-subtitle">Linh Hồn Bếp Việt</span>
+            <h2 style="font-size: 2.8rem; margin-bottom: 1.5rem;">Những thức quà mộc mạc làm nên bản sắc</h2>
+            <p style="color: var(--text-muted);">Không cần những nguyên liệu xa hoa, chính những gia vị từ vườn nhà và biển cả đã đánh thức mọi giác quan trên mâm cơm Việt.</p>
+            
+            <div class="spices-list">
+                <div class="spice-item">
+                    <h4>Nước Mắm Nhĩ</h4>
+                    <p>Ủ chượp từ cá cơm tươi và muối biển suốt 12 tháng trong thùng gỗ bời lời.</p>
+                </div>
+                <div class="spice-item">
+                    <h4>Rau Thơm Vườn Nhà</h4>
+                    <p>Tía tô, kinh giới, húng lủi, ngò gai — sự cân bằng tươi mát cho mọi món ăn.</p>
+                </div>
+                <div class="spice-item">
+                    <h4>Thảo Mộc Khô</h4>
+                    <p>Hoa hồi, quế thanh, thảo quả vùng cao Tây Bắc tạo chiều sâu hương thơm.</p>
+                </div>
+                <div class="spice-item">
+                    <h4>Hạt Gạo Phù Sa</h4>
+                    <p>Từ hạt gạo tám thơm dẻo mềm đến những sợi bún, bánh phở trắng ngần.</p>
+                </div>
+            </div>
+        </div>
+        <div>
+            <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80" alt="Gia vị truyền thống" style="width: 100%; border-radius: 12px; height: 500px; object-fit: cover;">
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <span class="footer-logo serif">Vị <em>Quê</em></span>
+        <p class="footer-note">Gìn giữ và tôn vinh nét đẹp mộc mạc, tinh tế của văn hóa ẩm thực Việt Nam qua từng thế hệ.</p>
+        <div class="copyright">
+            &copy; 2026 Vị Quê — Không gian văn hóa ẩm thực Việt.
+        </div>
+    </footer>
+
+    <!-- Modal chi tiết món ăn -->
+    <div class="modal" id="dishModal" onclick="closeModalOnBg(event)">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <img id="modalImg" src="" alt="" class="modal-img">
+            <div class="modal-body">
+                <span id="modalRegion" class="hero-subtitle" style="margin-bottom: 0.5rem;"></span>
+                <h2 id="modalTitle" style="font-size: 2.2rem; margin-bottom: 1rem;"></h2>
+                <p id="modalDesc" style="color: var(--text-muted); margin-bottom: 1.5rem;"></p>
+                <div style="border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                    <strong style="font-family: var(--font-serif); font-size: 1.2rem;">Nét tinh tế:</strong>
+                    <p id="modalSecret" style="font-size: 0.9rem; color: var(--text-dark); margin-top: 0.3rem;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dữ liệu chi tiết các món ăn
+        const dishData = {
+            pho: {
+                region: "Di sản Hà Nội",
+                title: "Phở Bò Hà Nội",
+                img: "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80",
+                desc: "Phở không chỉ là một món ăn sáng, mà là nghi thức thưởng thức sự thanh tao. Từng lát thịt bò tái hồng mềm mại, hành lá chẻ nhỏ, gừng nướng thơm lừng hòa quyện trong làn nước dùng trong veo.",
+                secret: "Xương bò phải được chần kỹ, rửa sạch và ninh nhỏ lửa suốt 12 tiếng cùng hành tây, gừng nướng than hoa để giữ độ trong tuyệt đối."
+            },
+            goicuon: {
+                region: "Hương sắc Phương Nam",
+                title: "Gỏi Cuốn Tôm Thịt",
+                img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80",
+                desc: "Một bức tranh nghệ thuật thu nhỏ với sắc đỏ của tôm, trắng của bún, xanh của hẹ và xà lách ẩn hiện sau lớp bánh tráng dẻo mềm.",
+                secret: "Linh hồn của món ăn nằm ở chén tương xay nấu cùng nước cốt dừa, đậu phộng rang giã dập và chút đồ chua thanh nhẹ."
+            },
+            bunbo: {
+                region: "Tinh hoa Cố Đô",
+                title: "Bún Bò Huế",
+                img: "https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=800&q=80",
+                desc: "Mang nét trầm mặc nhưng đầy nội lực của xứ Huế, tô bún bò là sự kết hợp hoàn hảo giữa vị ngọt xương bò, hương sả đập dập và vị mặn mà của mắm ruốc.",
+                secret: "Mắm ruốc Huế được hòa loãng, lắng cặn kỹ trước khi cho vào nồi nước dùng để tạo mùi thơm dịu mà không gắt."
+            },
+            banhmi: {
+                region: "Biểu tượng Đường Phố",
+                title: "Bánh Mì Việt Nam",
+                img: "https://images.unsplash.com/photo-1600454021970-351eff4a6554?auto=format&fit=crop&w=800&q=80",
+                desc: "Sự giao thoa văn hóa Đông - Tây tạo nên ổ bánh mì ruột xốp vỏ giòn rụm, gói trọn đủ đầy vị chua, cay, mặn, ngọt trong từng miếng cắn.",
+                secret: "Pate gan heo béo ngậy kết hợp cùng củ cải, cà rốt ngâm giấm đường giúp cân bằng vị giác hoàn hảo."
+            },
+            caolau: {
+                region: "Ký ức Phố Hội",
+                title: "Cao Lầu Hội An",
+                img: "https://images.unsplash.com/photo-1511910849309-0dffb8785146?auto=format&fit=crop&w=800&q=80",
+                desc: "Món ăn gắn liền với thương cảng Hội An xưa, sợi mì dai giòn sần sật, không chan nhiều nước dùng mà chỉ rưới chút nước xá xíu đậm đà.",
+                secret: "Gạo làm mì phải ngâm với nước tro lấy từ củi tràm Cù Lao Chàm và nhào cùng nước giếng Bá Lễ cổ kính."
+            },
+            caphe: {
+                region: "Nhịp sống Chậm",
+                title: "Cà Phê Phin Sữa Đá",
+                img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
+                desc: "Không vội vã như Espresso, cà phê phin dạy người ta cách kiên nhẫn chờ đợi từng giọt tinh túy rơi xuống, lắng nghe nhịp thở của buổi sáng.",
+                secret: "Sử dụng hạt Robusta Buôn Ma Thuột rang vừa tới để giữ trọn vị đắng thanh và hậu vị ngọt sâu."
+            }
+        };
+
+        // Bộ lọc vùng miền
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const dishCards = document.querySelectorAll('.dish-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                dishCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-region') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Mở / Đóng Modal
+        function openModal(id) {
+            const data = dishData[id];
+            if (!data) return;
+            document.getElementById('modalRegion').innerText = data.region;
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalDesc').innerText = data.desc;
+            document.getElementById('modalSecret').innerText = data.secret;
+            document.getElementById('modalImg').src = data.img;
+            document.getElementById('dishModal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('dishModal').classList.remove('open');
+        }
+
+        function closeModalOnBg(e) {
+            if (e.target.id === 'dishModal') closeModal();
+        }
+    </script>
+</body>
+</html>
